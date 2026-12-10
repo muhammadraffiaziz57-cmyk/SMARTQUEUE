@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartQueue – Prototype Website (Desktop)</title>
+<meta name="claude:search" content="Prototype interaktif website antrean digital SmartQueue dalam tampilan desktop di dalam jendela browser. Pengunjung memilih merchant, mengambil nomor antrean, memantau estimasi waktu, menerima notifikasi browser, dan melihat dasbor merchant. Mirip situs reservasi atau booking antrean online.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6effa;--ink:#12294a;--muted:#4c607d;--card:#fff;--blue:#1f6fe5;--sky:#5aa9ff;--mist:#e3eefb;--line:#d5e2f3;--green:#12a566;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1730;--page:#0a1730;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1730;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:400 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:#12294a;
+background-image:radial-gradient(600px 420px at 10% 0%,rgba(90,169,255,.4),transparent 70%),radial-gradient(600px 460px at 95% 40%,rgba(31,111,229,.25),transparent 70%);background-attachment:fixed}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.intro{max-width:1180px;margin:0 auto;padding:28px 20px 16px;text-align:center}
+.intro h1{font-size:clamp(28px,4.5vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;font-weight:800;color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .intro h1,:root:not([data-theme="light"]) .intro p{color:#e8f0fb}}
+.intro p{margin:0 auto;color:#4c607d;max-width:62ch}
+.browser{position:relative;max-width:1180px;margin:8px auto 48px;background:#fff;border-radius:16px;border:1px solid #c4d4ea;overflow:hidden;box-shadow:0 40px 70px -34px rgba(10,23,48,.55)}
+.chrome{display:flex;align-items:center;gap:14px;background:#dfe8f4;padding:10px 14px}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff6159}.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#28c941}
+.tabs{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px 10px 0 0;padding:7px 14px;font-size:13px;font-weight:700;min-width:160px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:-10px;padding-bottom:17px}
+.url{flex:1;background:#fff;border-radius:999px;padding:6px 16px;font-size:13px;color:#4c607d;display:flex;gap:8px;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+.url b{color:#12294a;font-weight:700}
+.site{min-height:640px;background:#f4f8fd;position:relative}
+.nav{display:flex;align-items:center;gap:26px;padding:0 32px;height:64px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--blue)}.logo b{color:var(--sky)}
+.nav .links{display:flex;gap:6px;margin-left:12px;flex:1}
+.nav .links button{background:none;font-weight:700;font-size:14px;color:#4c607d;padding:9px 14px;border-radius:999px}
+.nav .links button.on{background:#e3eefb;color:#1f6fe5}
+.badge{display:inline-block;background:#1f6fe5;color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#5aa9ff,#1f6fe5);color:#fff;display:grid;place-items:center;font-weight:800}
+.pg{padding:28px 32px 40px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:linear-gradient(120deg,#0b1f44,#1f6fe5);color:#fff;border-radius:24px;padding:34px 38px;margin-bottom:22px}
+.eyebrow{font-size:13px;font-weight:700;color:#9cc8ff}
+.hero h1{margin:4px 0 8px;font-size:42px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.hero p{margin:0 0 16px;color:#d3e1f6;max-width:52ch}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 16px;max-width:460px;color:#4c607d}
+.search input{border:0;outline:0;flex:1;background:none;color:#12294a;min-width:0}
+.heronum{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:18px 22px;max-width:230px}
+.heronum b{display:block;font-size:44px;line-height:1;letter-spacing:-.03em}.heronum span{font-size:13px;color:#d3e1f6}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;color:#4c607d}
+.chip.on{background:#1f6fe5;border-color:#1f6fe5;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
+.mc{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.mc:hover{border-color:#1f6fe5}
+.ic{width:56px;height:56px;flex:none;border-radius:18px;background:#e3eefb;display:grid;place-items:center;font-size:30px}
+.mi{flex:1;min-width:0}.mi b{display:block;font-size:16px}.mi small{color:#4c607d}
+.meta{display:flex;gap:8px;margin-top:6px;font-size:12px;font-weight:700}.meta span{background:#e3eefb;color:#1f6fe5;border-radius:8px;padding:2px 9px}
+.btn{background:#1f6fe5;color:#fff;border-radius:12px;padding:11px 20px;font-weight:800}
+.btn.sm{padding:9px 14px;font-size:13px}.btn:hover{filter:brightness(1.08)}
+.btn:disabled{background:#b9c7dc;cursor:not-allowed}
+.btn.alt{background:#fff;color:#1f6fe5;border:1.5px solid #1f6fe5}.btn.go{background:#12a566}
+.btn.wide{width:100%;padding:14px;font-size:16px}
+.active{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#e3eefb;border:1.5px solid #1f6fe5;border-radius:18px;padding:14px 20px;margin-bottom:16px;color:#12294a}
+.active b{font-size:22px;color:#1f6fe5}
+.back{display:inline-block;background:none;color:#1f6fe5;font-weight:800;margin-bottom:14px;padding:0}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+@media(max-width:880px){.two,.hero{grid-template-columns:1fr}.pg{padding:20px 16px}.nav{padding:0 14px;gap:10px}.nav .links button{padding:8px 8px;font-size:12px}.heronum{max-width:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.hero2{display:flex;gap:18px;align-items:center;background:linear-gradient(130deg,#0b1f44,#1f6fe5 75%,#5aa9ff);color:#fff;border-radius:24px;padding:28px}
+.hero2 .big{font-size:60px;line-height:1}.hero2 h2{margin:0;font-size:32px;letter-spacing:-.02em}.hero2 small{color:#d3e1f6}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.trio div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.trio b{display:block;font-size:24px;line-height:1.2}.trio small{color:#4c607d;font-size:12px}
+.how ol{margin:6px 0 0;padding-left:20px;color:#4c607d}.card h3,.how h3{margin:0 0 6px;font-size:18px}
+.nextno{font-size:54px;font-weight:800;letter-spacing:-.03em;color:#1f6fe5;line-height:1.1}
+.seg{display:flex;gap:8px;margin:6px 0 16px}.seg button{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 0;font-weight:800}
+.seg button.on{border-color:#1f6fe5;background:#e3eefb;color:#1f6fe5}
+.fee{display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed #9db8dc;font-weight:700}
+.lbl{font-weight:800;display:block;margin-top:10px}small,.muted{color:#4c607d}
+.tkw{text-align:center}
+.ring{position:relative;width:200px;height:200px;margin:0 auto 14px}.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center}.ring b{font-size:56px;line-height:1}.ring small{font-size:13px}
+.no{font-size:52px;font-weight:800;letter-spacing:-.03em;color:#1f6fe5;line-height:1.1}
+.called{background:#e6f7ef;border-color:#12a566}.called .no{color:#12a566}
+.row2{display:flex;justify-content:space-around;border-top:2px dashed var(--line);margin-top:16px;padding-top:16px}.row2 b{display:block;font-size:24px}
+.tl{list-style:none;margin:10px 0 18px;padding:0}.tl li{display:flex;gap:14px;align-items:center;padding:10px 0;color:#4c607d;font-weight:700}
+.tl i{width:28px;height:28px;border-radius:50%;background:#e3eefb;display:grid;place-items:center;font-style:normal;font-size:13px;color:#1f6fe5}
+.tl li.done i{background:#1f6fe5;color:#fff}.tl li.cur{color:#12294a}.tl li.cur i{background:#fff;border:2px solid #1f6fe5}
+.stars{display:flex;gap:6px;margin:14px 0;justify-content:center}.stars button{background:none;font-size:38px;color:#c9d5e6;line-height:1}.stars button.on{color:#f5a524}
+.mh{background:#0b1f44;color:#fff;border-radius:24px;padding:26px}.mh small{color:#9db8dc}.mh .no{color:#7bbcff;font-size:72px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}th{color:#4c607d;font-weight:700}
+.tag{background:#1f6fe5;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+.auto{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700}.auto input{width:18px;height:18px;accent-color:#1f6fe5}
+.modal{position:absolute;inset:0;background:rgba(14,29,54,.55);display:grid;place-items:center;z-index:30;padding:16px}
+.modal .card{width:min(440px,100%)}
+.opt{width:100%;display:flex;justify-content:space-between;background:#f4f8fd;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0;font-weight:700}.opt.on{border-color:#1f6fe5;background:#e3eefb}
+#toast{position:absolute;right:18px;top:62px;width:340px;z-index:40;background:#fff;color:#12294a;border:1px solid #c4d4ea;border-radius:14px;padding:14px 16px;box-shadow:0 20px 40px -12px rgba(10,23,48,.5);transform:translateX(120%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1);display:flex;gap:12px}
+#toast.show{transform:none}#toast .ti{width:40px;height:40px;border-radius:10px;background:#1f6fe5;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+#toast small{display:block;font-size:12px}#toast b{display:block}
+footer{text-align:center;color:#4c607d;font-size:13px;padding:0 20px 36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro"><h1>SmartQueue di browser, bukan di aplikasi</h1><p>Prototype website versi desktop: pelanggan dan merchant memakai situs yang sama. Ambil nomor, lalu tekan “Panggil berikutnya” di tab Untuk Merchant.</p></div>
+<div class="browser" id="br">
+<div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="tabs" id="tabt">SmartQueue – Antrean Digital</div><div class="url"><span aria-hidden="true">🔒</span><span>smartqueue.example<b id="path">/merchant</b></span></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="site"><div class="nav"><span class="logo">Smart<b>Queue</b></span><div class="links" id="links"></div><div class="av" title="Rani">R</div></div><div class="pg" id="pg"></div><div id="mod"></div></div>
+</div>
+<footer>Prototype Kelompok 8. Nama merchant dan angka antrean hanya contoh.</footer>
+<script>
+var M=[{n:"Kafe Senja",t:"Kafe",e:"☕",p:"K",avg:3,s:18,l:24},{n:"Mie Viral Pak Joko",t:"Restoran",e:"🍜",p:"M",avg:4,s:45,l:58},{n:"Klinik Sehat Sentosa",t:"Klinik",e:"🩺",p:"C",avg:12,s:31,l:35},{n:"Barbershop Rapi",t:"Barbershop",e:"✂️",p:"B",avg:20,s:7,l:10}];
+var S={pg:"home",f:"Semua",q:"",cur:0,thr:3,mine:null,mm:null,start:1,fired:false,called:false,pay:"GoPay",rate:0,auto:null,sheet:false,tt:null};
+var $=function(i){return document.getElementById(i)};
+function pad(n){return String(n).padStart(3,"0")}function tk(m,n){return M[m].p+"-"+pad(n)}
+function ahead(){return S.mine===null?0:Math.max(0,S.mine-M[S.mm].s-1)}
+function DM(){return S.mm!==null?S.mm:0}
+function toast(i,t,m){var e=$("toast");e.innerHTML='<div class="ti">'+i+'</div><div><small>smartqueue.example</small><b>'+t+'</b><span>'+m+'</span></div>';e.classList.add("show");clearTimeout(S.tt);S.tt=setTimeout(function(){e.classList.remove("show")},5000)}
+function chips(sel,arr,act,pre){return arr.map(function(x){return '<button class="'+(act=="f"?"chip ":"")+(sel==x?"on":"")+'" data-a="'+act+'" data-v="'+x+'">'+(pre||"")+x+'</button>'}).join("")}
+function grid(){return M.map(function(x,i){if(S.f!="Semua"&&x.t!=S.f)return"";if(S.q&&x.n.toLowerCase().indexOf(S.q.toLowerCase())<0)return"";var w=x.l-x.s;return '<article class="mc"><span class="ic">'+x.e+'</span><div class="mi"><b>'+x.n+'</b><small>'+x.t+' · Dilayani '+tk(i,x.s)+'</small><div class="meta"><span>'+w+' menunggu</span><span>±'+w*x.avg+' mnt</span></div></div><button class="btn sm" data-a="open" data-v="'+i+'">Lihat antrean</button></article>'}).join("")}
+function page(){
+ var h="",m=M[S.cur],P="/merchant",T="SmartQueue – Antrean Digital";
+ if(S.pg=="home"){
+  h='<section class="hero"><div><span class="eyebrow">Antrean digital untuk UMKM</span><h1>Mau antre di mana?</h1><p>Pilih merchant, ambil nomor dari browser, lalu lakukan hal lain sampai giliranmu dekat.</p><label class="search"><span aria-hidden="true">🔍</span><input id="q" placeholder="Cari kafe, klinik, barbershop" value="'+S.q+'" aria-label="Cari merchant"></label></div><div class="heronum"><b>83,3%</b><span>responden sering batal karena antrean panjang</span></div></section>';
+  if(S.mine!==null)h+='<button class="active" data-a="go" data-v="ticket"><span>Antrean aktif di '+M[S.mm].n+' <b>&nbsp;'+tk(S.mm,S.mine)+'</b></span><span>'+(S.called?"Giliran Anda":"Sisa "+ahead())+' ›</span></button>';
+  h+='<div class="chips">'+chips(S.f,["Semua","Kafe","Restoran","Klinik","Barbershop"],"f")+'</div><div class="grid" id="grid">'+grid()+'</div>';
+ }else if(S.pg=="detail"){
+  var w=m.l-m.s,busy=S.mine!==null;P="/merchant/"+m.n.toLowerCase().replace(/ /g,"-");T=m.n+" – SmartQueue";
+  h='<button class="back" data-a="go" data-v="home">‹ Semua merchant</button><div class="two"><div><div class="hero2"><span class="big">'+m.e+'</span><div><h2>'+m.n+'</h2><small>'+m.t+' · buka sekarang</small></div></div><div class="trio"><div><b>'+tk(S.cur,m.s)+'</b><small>Sedang dilayani</small></div><div><b>'+w+'</b><small>Menunggu</small></div><div><b>'+m.avg+' mnt</b><small>Rata-rata per pelanggan</small></div></div><div class="card how"><h3>Cara kerjanya</h3><ol><li>Ambil nomor dan bayar biaya layanan Rp2.000.</li><li>Pantau antrean dari tab browser ini.</li><li>Datang saat notifikasi masuk.</li></ol></div></div>';
+  h+='<aside class="card"><h3>Ambil nomor antrean</h3><small>Nomor Anda berikutnya</small><div class="nextno">'+tk(S.cur,m.l+1)+'</div><p class="muted" style="margin:0 0 12px">Estimasi tunggu ±'+(w+1)*m.avg+' menit</p><span class="lbl">Ingatkan saya saat sisa</span><div class="seg">'+chips(S.thr,[5,3,2],"thr")+'</div><div class="fee"><span>Biaya layanan</span><span>Rp2.000</span></div><button class="btn wide" data-a="sheet" '+(busy?"disabled":"")+'>'+(busy?"Selesaikan antrean aktif dulu":"Ambil nomor antrean")+'</button></aside></div>';
+ }else if(S.pg=="ticket"){
+  if(S.mine===null){h='<div class="card tkw"><h3>Belum ada antrean aktif</h3><p class="muted">Pilih merchant untuk mengambil nomor.</p><button class="btn" data-a="go" data-v="home">Cari merchant</button></div>'}
+  else{var a=ahead(),mm=M[S.mm],pr=S.called?1:Math.min(1,(S.start-a)/S.start),C=2*Math.PI*88;P="/antrean/"+tk(S.mm,S.mine);T=(S.called?"(1) Giliran Anda! – ":"")+"SmartQueue";
+  h='<button class="back" data-a="go" data-v="home">‹ Semua merchant</button><div class="two"><div class="card tkw'+(S.called?" called":"")+'"><div class="ring"><svg width="200" height="200"><circle cx="100" cy="100" r="88" fill="none" stroke="'+(S.called?"#bfe9d4":"#e3eefb")+'" stroke-width="14"/><circle cx="100" cy="100" r="88" fill="none" stroke="'+(S.called?"#12a566":"#1f6fe5")+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-pr)+'" style="transition:stroke-dashoffset .6s"/></svg><div>'+(S.called?'<b>✓</b><small>Dipanggil</small>':'<b>'+a+'</b><small>antrean di depan</small>')+'</div></div><small>Nomor antrean Anda · '+mm.n+'</small><div class="no">'+tk(S.mm,S.mine)+'</div><div class="row2"><div><b>'+tk(S.mm,mm.s)+'</b><small>Sedang dilayani</small></div><div><b>'+(S.called?"Sekarang":"±"+a*mm.avg+" mnt")+'</b><small>Estimasi tunggu</small></div></div></div>';
+  var st=S.called?3:(a<=S.thr?2:1);
+  h+='<aside class="card"><h3>Status antrean</h3><ul class="tl">'+["Tiket diambil","Menunggu giliran","Giliran dekat","Dipanggil"].map(function(x,i){return '<li class="'+(i<st?"done":i==st?"cur":"")+'"><i>'+(i<st?"✓":i+1)+'</i>'+x+'</li>'}).join("")+'</ul>';
+  h+=S.called?'<button class="btn go wide" data-a="go" data-v="done">Saya menuju kasir</button>':'<span class="lbl">Peringatan awal saat sisa</span><div class="seg">'+chips(S.thr,[5,3,2],"thr")+'</div><button class="btn alt wide" data-a="cancel">Batalkan antrean</button>';
+  h+='</aside></div>'}
+ }else if(S.pg=="done"){
+  P="/antrean/selesai";h='<div class="card tkw" style="max-width:520px;margin:30px auto"><div style="font-size:60px">🎉</div><h3 style="font-size:26px">Terima kasih, Rani!</h3><p class="muted">Bagaimana pengalaman antre di '+M[S.mm].n+'?</p><div class="stars">'+[1,2,3,4,5].map(function(i){return '<button class="'+(S.rate>=i?"on":"")+'" data-a="rate" data-v="'+i+'" aria-label="'+i+' bintang">★</button>'}).join("")+'</div><button class="btn wide" data-a="finish">Selesai</button></div>';
+ }else{
+  var d=M[DM()],w2=d.l-d.s;P="/merchant/dasbor";T="Dasbor Merchant – SmartQueue";
+  h='<h2 style="margin:0 0 4px;font-size:28px;letter-spacing:-.02em">Dasbor merchant</h2><p class="muted" style="margin:0 0 18px">'+d.n+'</p><div class="two"><div class="mh"><small>Sedang melayani</small><div class="no">'+tk(DM(),d.s)+'</div><div class="trio" style="grid-template-columns:repeat(3,1fr)"><div style="color:#12294a"><b>'+w2+'</b><small>Menunggu</small></div><div style="color:#12294a"><b>'+tk(DM(),d.l)+'</b><small>Terakhir diambil</small></div><div style="color:#12294a"><b>'+d.avg+' mnt</b><small>Rata-rata layanan</small></div></div><button class="btn wide" data-a="next" '+(w2<1?"disabled":"")+'>'+(w2<1?"Antrean kosong":"Panggil berikutnya")+'</button><button class="btn alt wide" style="margin-top:10px" data-a="walk">+ Tambah pelanggan walk-in</button><label class="auto"><input type="checkbox" data-a="auto" '+(S.auto?"checked":"")+'> Mode otomatis (panggil tiap 3 detik)</label></div>';
+  h+='<div class="card"><h3>Antrean berikutnya</h3><table><thead><tr><th>Nomor</th><th>Pelanggan</th><th>Status</th></tr></thead><tbody>';
+  if(w2<1)h+='<tr><td colspan="3" class="muted">Belum ada yang menunggu.</td></tr>';
+  for(var i=d.s+1;i<=Math.min(d.l,d.s+6);i++){var me=S.mine===i&&S.mm===DM();h+='<tr><td><b>'+tk(DM(),i)+'</b></td><td>'+(me?"Rani":"Pelanggan")+'</td><td>'+(me?'<span class="tag">Antrean Anda</span>':'<span class="muted">Menunggu</span>')+'</td></tr>'}
+  h+='</tbody></table></div></div>';
+ }
+ $("pg").innerHTML=h;$("path").textContent=P;$("tabt").textContent=T;
+ $("links").innerHTML='<button class="'+(["home","detail"].indexOf(S.pg)>=0?"on":"")+'" data-a="go" data-v="home">Cari Merchant</button><button class="'+(["ticket","done"].indexOf(S.pg)>=0?"on":"")+'" data-a="go" data-v="ticket">Antrean Saya'+(S.mine!==null?'<span class="badge">1</span>':'')+'</button><button class="'+(S.pg=="dash"?"on":"")+'" data-a="go" data-v="dash">Untuk Merchant</button>';
+ var md=$("mod");md.innerHTML=S.sheet?'<div class="modal"><div class="card"><h3>Pembayaran biaya layanan</h3><small>Convenience fee antrean digital</small><div class="fee" style="margin-top:12px"><span>Tiket '+tk(S.cur,m.l+1)+' · '+m.n+'</span><span>Rp2.000</span></div><button class="opt'+(S.pay=="GoPay"?" on":"")+'" data-a="pay" data-v="GoPay"><span>GoPay</span><span>'+(S.pay=="GoPay"?"●":"○")+'</span></button><button class="opt'+(S.pay=="OVO"?" on":"")+'" data-a="pay" data-v="OVO"><span>OVO</span><span>'+(S.pay=="OVO"?"●":"○")+'</span></button><button class="btn wide" data-a="buy" style="margin-top:10px">Bayar Rp2.000</button><button class="btn alt wide" data-a="sheet0" style="margin-top:8px">Batal</button></div></div>':"";
+}
+function check(){if(S.mine===null)return;var mm=M[S.mm];
+ if(mm.s>=S.mine&&!S.called){S.called=true;toast("🔔","Giliran Anda!","Nomor "+tk(S.mm,S.mine)+" dipanggil "+mm.n+".")}
+ else if(!S.fired&&!S.called&&ahead()<=S.thr&&ahead()>0){S.fired=true;toast("⏰","Peringatan awal","Sisa "+ahead()+" antrean di "+mm.n+". Mulai menuju lokasi.")}}
+function next(){var d=M[DM()];if(d.s<d.l){d.s++;check();page()}if(d.s>=d.l&&S.auto){clearInterval(S.auto);S.auto=null;page()}}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t||t.type=="checkbox")return;var a=t.dataset.a,v=t.dataset.v;
+ if(a=="f")S.f=v;else if(a=="open"){S.cur=+v;S.pg="detail"}else if(a=="go"){S.pg=v;S.sheet=false}
+ else if(a=="thr"){S.thr=+v;S.fired=false;check()}else if(a=="sheet")S.sheet=true;else if(a=="sheet0")S.sheet=false;else if(a=="pay")S.pay=v;
+ else if(a=="buy"){var m=M[S.cur];m.l++;S.mine=m.l;S.mm=S.cur;S.start=Math.max(1,ahead());S.fired=false;S.called=false;S.sheet=false;S.pg="ticket";toast("🎟️","Nomor "+tk(S.cur,m.l)+" berhasil diambil","Dibayar lewat "+S.pay+" · Rp2.000");check()}
+ else if(a=="cancel"){S.mine=null;S.mm=null;S.pg="home"}else if(a=="rate")S.rate=+v;
+ else if(a=="finish"){S.mine=null;S.mm=null;S.called=false;S.rate=0;S.pg="home"}else if(a=="next"){next();return}else if(a=="walk"){M[DM()].l++}
+ page()});
+document.addEventListener("input",function(e){if(e.target.id=="q"){S.q=e.target.value;$("grid").innerHTML=grid()}});
+document.addEventListener("change",function(e){if(e.target.dataset.a=="auto"){if(e.target.checked){S.auto=setInterval(next,3000)}else{clearInterval(S.auto);S.auto=null}}});
+page();
+</script>
+</body>
+</html>
